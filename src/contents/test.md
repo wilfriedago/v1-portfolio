@@ -1,0 +1,1 @@
+Loosely designed in [Figma](https://www.figma.com/) and coded in [Visual Studio Code](https://code.visualstudio.com/) by yours truly. Built with [Next.js](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/) deployed with [Vercel](https://vercel.com/). All the text is set in the [Inter](https://rsms.me/inter/) typeface.

@@ -1,0 +1,18 @@
+import Link from 'next/link'
+
+import type { SocialLink } from '@/types/global'
+
+export const Socials: React.FC<{ links: SocialLink[] }> = ({ links }) => {
+  return (
+    <ul className="mt-8 flex items-center" aria-label="Social media links">
+      {links.map(link => (
+        <li key={link.id} className="mr-5 text-xs">
+          <Link className="block hover:text-slate-200" href={link.href} target="_blank" rel="noreferrer">
+            <span className="sr-only">{link.label}</span>
+            <link.icon />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
