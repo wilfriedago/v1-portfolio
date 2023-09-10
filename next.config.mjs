@@ -1,8 +1,8 @@
 /* eslint-disable import/extensions, import/no-extraneous-dependencies */
 import withBundleAnalyzer from '@next/bundle-analyzer'
+import { withContentlayer } from 'next-contentlayer'
+import withPlugins from 'next-compose-plugins'
 import { env } from './env.mjs'
-
-const bundleAnalyzerConfig = withBundleAnalyzer({ enabled: env.ANALYZE })
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -13,10 +13,6 @@ const nextConfig = {
   swcMinify: true,
   cleanDistDir: true,
   optimizeFonts: true,
-  devIndicators: {
-    buildActivity: true,
-    buildActivityPosition: 'bottom-right'
-  },
   // Uncomment to add domain whitelist
   // images: {
   //   domains: [
@@ -42,4 +38,4 @@ const nextConfig = {
   }
 }
 
-export default bundleAnalyzerConfig(nextConfig)
+export default withPlugins([withBundleAnalyzer({ enabled: env.ANALYZE }), withContentlayer], nextConfig)

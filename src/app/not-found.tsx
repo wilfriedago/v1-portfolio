@@ -1,18 +1,20 @@
-import type { Metadata } from 'next'
+'use client'
 
-export const metadata: Metadata = {
-  title: 'Not Found'
-}
+// import type { Metadata } from 'next'
+
+import Link from 'next/link'
+
+import { MainLayout } from '@/components/layouts'
+
+// export const metadata: Metadata = {
+//   title: 'Not Found'
+// }
 
 export default function NotFound() {
   return (
-    <main>
-      <section className="bg-white">
-        <div className="flex min-h-screen flex-col items-center justify-center text-center text-black">
-          <h1 className="mt-8 text-4xl md:text-6xl">Page Not Found</h1>
-          <a href="/">Back to home</a>
-        </div>
-      </section>
-    </main>
+    <MainLayout>
+      <h1 className="text-4xl md:text-6xl">It&apos;s seems like you lost</h1>
+      <Link href="/">Back to home</Link>
+    </MainLayout>
   )
 }

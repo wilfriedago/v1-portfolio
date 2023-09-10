@@ -5,7 +5,7 @@ import { AppConstants } from '@/shared/constants'
 import { Nav } from './Nav'
 import { Socials } from './Socials'
 
-const { author, website } = AppConstants
+const { author, portfolio } = AppConstants
 
 export const Header = () => {
   return (
@@ -15,8 +15,8 @@ export const Header = () => {
           <Link href="/">{author.name}</Link>
         </h1>
         <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-200 sm:text-xl">{author.title}</h2>
-        <p className="mt-4 max-w-xs leading-normal">{author.description}</p>
-        <Nav links={website.navLinks} />
+        <p className="mt-4 max-w-md leading-normal">{author.description}</p>
+        <Nav links={portfolio.navLinks} />
       </div>
       <Socials links={author.socialLinks} />
     </header>

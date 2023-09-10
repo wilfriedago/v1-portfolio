@@ -8,8 +8,8 @@ export const useMousePosition = () => {
   }
 
   const handleMouseMove: MouseEventHandler = event => {
-    mousePosition.x.set(event.clientX - (window.innerWidth / 2) * 0.25)
-    mousePosition.y.set(event.clientY - (window.innerHeight / 2) * 0.3)
+    mousePosition.x.set(event.clientX)
+    mousePosition.y.set(event.clientY)
   }
 
   return { mousePosition, handleMouseMove }

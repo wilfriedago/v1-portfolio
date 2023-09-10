@@ -179,5 +179,12 @@
     "body": [
       "logger({ ${1:${CLIPBOARD}} }, '${TM_FILENAME} line ${TM_LINE_NUMBER}')"
     ]
+  },
+  "Log to the console": {
+    "prefix": "clg",
+    "body": [
+      "// eslint-disable-next-line no-console",
+      "console.log($0) // TODO: Remove this when you done !"
+    ]
   }
 }
