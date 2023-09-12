@@ -35,6 +35,7 @@ const components = {
   ),
   a: ({ className, ...props }) => (
     <Link
+      target="_blank"
       className={cn('font-medium text-slate-400 hover:text-teal-300 focus-visible:text-teal-300', className)}
       {...props}
     />

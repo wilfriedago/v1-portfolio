@@ -1,17 +1,30 @@
-import '@/styles/tailwind.css'
+import '@/styles/tailwind.scss'
 
 import { type Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { type PropsWithChildren } from 'react'
 
+import { Particles } from '@/components'
+import { ThemeProvider } from '@/contexts'
 import { AppConfig } from '@/shared/configs'
-import { cn } from '@/utils/helpers'
 
 export const metadata: Metadata = {
   title: {
     default: 'Wilfried AGO',
     template: '%s | wilfriedago.me'
   },
+  metadataBase: new URL('http://localhost:3000'),
+  applicationName: 'Wilfried AGO Web portfolio',
+  colorScheme: 'dark light',
+  keywords: ['portfolio', 'web developer', 'blog'],
+  authors: [
+    {
+      name: ''
+    }
+  ],
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: 'white' },
+    { media: '(prefers-color-scheme: dark)', color: 'black' }
+  ],
   description:
     'Wilfried AGO is a software engineer who builds accessible, inclusive products and digital experiences for the web.',
   twitter: {
@@ -35,9 +48,15 @@ export const metadata: Metadata = {
         height: 1080
       }
     ],
-    locale: 'en-US',
+    locale: 'en_US',
+    alternateLocale: 'fr_FR',
     type: 'website'
   },
+  viewport: {
+    viewportFit: 'auto'
+  },
+  manifest: new URL('http://localhost:3000/site.webmanifest'),
+  creator: 'Wilfried AGO',
   robots: {
     index: true,
     follow: true,
@@ -78,11 +97,14 @@ const inter = Inter({
   variable: '--font-inter'
 })
 
-export default function RootLayout({ children }: PropsWithChildren) {
+export default function RootLayout({ children }: React.PropsWithChildren) {
   return (
-    <html lang={AppConfig.locale} className={cn(inter.className, 'scroll-smooth')}>
-      <body className="bg-slate-900 leading-relaxed text-slate-400 antialiased selection:bg-teal-300 selection:text-teal-900">
-        {children}
+    <html lang={AppConfig.locale} className={inter.variable} suppressHydrationWarning>
+      <body className="bg-yellow-50 leading-relaxed text-gray-900 antialiased selection:bg-teal-300 selection:text-teal-900 dark:bg-slate-900 dark:text-slate-300">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <Particles />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   )

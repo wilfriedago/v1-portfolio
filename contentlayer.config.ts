@@ -1,6 +1,5 @@
 import { type ComputedFields, defineDocumentType, makeSource } from 'contentlayer/source-files'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
-import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 
@@ -20,22 +19,16 @@ export const Page = defineDocumentType(() => ({
   description: '', // TODO: Add a cool description
   contentType: 'mdx',
   computedFields,
-  filePathPattern: './pages/**/*.mdx',
+  filePathPattern: 'pages/**/*.mdx',
   fields: {
     title: {
       type: 'string',
-      description: 'The title of the post',
+      description: 'The title of the page',
       required: true
     },
     description: {
       type: 'string',
-      description: 'The description of the post',
-      required: true
-    },
-    date: {
-      type: 'date',
-      description: 'The date of the post',
-      required: true
+      description: 'The description of the page'
     }
   }
 }))
@@ -45,7 +38,7 @@ export const Post = defineDocumentType(() => ({
   description: '', // TODO: Add a cool description
   contentType: 'mdx',
   computedFields,
-  filePathPattern: './posts/**/*.mdx',
+  filePathPattern: 'posts/**/*.mdx',
   fields: {
     title: {
       type: 'string',
@@ -54,13 +47,34 @@ export const Post = defineDocumentType(() => ({
     },
     description: {
       type: 'string',
-      description: 'The description of the post',
-      required: true
+      description: 'The description of the post'
     },
     date: {
       type: 'date',
       description: 'The date of the post',
       required: true
+    },
+    published: {
+      type: 'boolean',
+      default: true,
+      description: '' // TODO: Add a cool description
+    },
+    image: {
+      type: 'string',
+      required: true,
+      description: '' // TODO: Add a cool description
+    },
+    authors: {
+      type: 'list',
+      required: true,
+      description: '', // TODO: Add a cool description
+      of: { type: 'string' }
+    },
+    tags: {
+      type: 'list',
+      required: true,
+      description: '',
+      of: { type: 'string' }
     }
   }
 }))
@@ -70,7 +84,7 @@ export const Project = defineDocumentType(() => ({
   description: '', // TODO: Add a cool description
   contentType: 'mdx',
   computedFields,
-  filePathPattern: './projects/**/*.mdx',
+  filePathPattern: 'projects/**/*.mdx',
   fields: {
     title: {
       type: 'string',
@@ -104,29 +118,6 @@ export default makeSource({
   contentDirPath: './src/contents',
   mdx: {
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [
-      rehypeSlug,
-      [
-        rehypePrettyCode,
-        {
-          theme: 'github-dark',
-          onVisitLine(node: { children: string | any[] }) {
-            if (node.children.length === 0) node.children = [{ type: 'text', value: '' }]
-          },
-          onVisitHighlightedLine(node: { properties: { className: string[] } }) {
-            node.properties.className.push('line--highlighted')
-          },
-          onVisitHighlightedWord(node: { properties: { className: string[] } }) {
-            node.properties.className = ['word--highlighted']
-          }
-        }
-      ],
-      [
-        rehypeAutolinkHeadings,
-        {
-          properties: { className: ['subheading-anchor'], ariaLabel: 'Link to section' }
-        }
-      ]
-    ]
+    rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings]
   }
 })

@@ -50,9 +50,6 @@ local
 # vercel
 .vercel
 
-# lock files
-pnpm-lock.yaml
-
 # test results
 /tests/e2e-results
 
@@ -61,3 +58,6 @@ pnpm-lock.yaml
 
 # contentlayer
 .contentlayer
+
+# secrets
+.secrets

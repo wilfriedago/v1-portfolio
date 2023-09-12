@@ -1,6 +1,8 @@
+/* eslint-disable import/no-extraneous-dependencies, global-require */
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: ['class'],
   theme: {
     fontSize: {
       xs: '0.75rem',
@@ -126,6 +128,5 @@ module.exports = {
       }
     }
   },
-  // eslint-disable-next-line global-require, import/no-extraneous-dependencies
   plugins: [require('@tailwindcss/forms')]
 }

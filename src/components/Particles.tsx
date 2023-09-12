@@ -1,3 +1,6 @@
+'use client'
+
+import { useTheme } from 'next-themes'
 import { useCallback, useEffect, useRef } from 'react'
 
 type ParticlesProps = {
@@ -18,12 +21,14 @@ type Circle = {
   magnetism: number
 }
 
-export const Particles: React.FC<ParticlesProps> = ({ quantity = 100, refresh = false }) => {
+export const Particles: React.FC<ParticlesProps> = ({ quantity = 300, refresh = false }) => {
   const circles = useRef<Circle[]>([])
   const context = useRef<CanvasRenderingContext2D | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const canvasSize = useRef<{ w: number; h: number }>({ w: 0, h: 0 })
   const canvasContainerRef = useRef<HTMLDivElement>(null)
+
+  const { resolvedTheme: theme } = useTheme()
 
   const dpr = typeof window !== 'undefined' ? window.devicePixelRatio : 1
 
@@ -37,7 +42,8 @@ export const Particles: React.FC<ParticlesProps> = ({ quantity = 100, refresh = 
     if (canvasContainerRef.current && canvasRef.current && context.current) {
       circles.current.length = 0
       canvasSize.current.w = canvasContainerRef.current.offsetWidth
-      canvasSize.current.h = canvasContainerRef.current.offsetHeight
+      // canvasSize.current.h = canvasContainerRef.current.offsetHeight
+      canvasSize.current.h = document.documentElement.scrollHeight
       canvasRef.current.width = canvasSize.current.w * dpr
       canvasRef.current.height = canvasSize.current.h * dpr
       canvasRef.current.style.width = `${canvasSize.current.w}px`
@@ -78,7 +84,7 @@ export const Particles: React.FC<ParticlesProps> = ({ quantity = 100, refresh = 
         context.current.translate(translateX, translateY)
         context.current.beginPath()
         context.current.arc(x, y, size, 0, 2 * Math.PI)
-        context.current.fillStyle = `rgba(255, 255, 255, ${alpha})`
+        context.current.fillStyle = theme === 'dark' ? `rgba(255, 255, 255, ${alpha})` : `rgba(0, 0, 0, ${alpha})`
         context.current.fill()
         context.current.setTransform(dpr, 0, 0, dpr, 0, 0)
 
@@ -87,15 +93,13 @@ export const Particles: React.FC<ParticlesProps> = ({ quantity = 100, refresh = 
         }
       }
     },
-    [dpr]
+    [dpr, theme]
   )
 
   const drawParticles = useCallback(() => {
     clearContext()
 
-    const particleCount = quantity
-
-    for (let i = 0; i < particleCount; i += 1) {
+    for (let i = 0; i < quantity; i += 1) {
       const circle = circleParams()
       drawCircle(circle)
     }
@@ -184,7 +188,7 @@ export const Particles: React.FC<ParticlesProps> = ({ quantity = 100, refresh = 
   }, [initCanvas, refresh])
 
   return (
-    <div className="absolute inset-0 -z-10 animate-fade-in" ref={canvasContainerRef} aria-hidden="true">
+    <div className="absolute inset-0 -z-10 h-full animate-fade-in" aria-hidden="true" ref={canvasContainerRef}>
       <canvas ref={canvasRef} />
     </div>
   )
