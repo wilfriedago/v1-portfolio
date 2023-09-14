@@ -1,22 +1,28 @@
 import { useState } from 'react'
 
-export interface UseCopyToClipboardPropsProps {
-  timeout?: number
-}
+type CopiedValue = string | null
+type CopyFn = (text: string) => Promise<boolean> // Return success
 
-export const useCopyToClipboardProps = ({ timeout = 2000 }: UseCopyToClipboardPropsProps) => {
-  const [isCopied, setIsCopied] = useState(false)
+export function useCopyToClipboard(): [CopiedValue, CopyFn] {
+  const [copiedText, setCopiedText] = useState<CopiedValue>(null)
 
-  const copy = (text: string) => {
-    if (typeof window !== 'undefined' || !navigator.clipboard?.writeText) return
+  const copy: CopyFn = async text => {
+    if (!navigator?.clipboard) {
+      console.warn('Clipboard not supported')
+      return false
+    }
 
-    if (!text) return
-
-    navigator.clipboard.writeText(text).then(() => {
-      setIsCopied(true)
-      setTimeout(() => setIsCopied(false), timeout)
-    })
+    // Try to save to clipboard then save it in the state if worked
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopiedText(text)
+      return true
+    } catch (error) {
+      console.warn('Copy failed', error)
+      setCopiedText(null)
+      return false
+    }
   }
 
-  return { isCopied, copy }
+  return [copiedText, copy]
 }

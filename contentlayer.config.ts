@@ -1,7 +1,9 @@
 import { type ComputedFields, defineDocumentType, makeSource } from 'contentlayer/source-files'
-import rehypeAutolinkHeadings from 'rehype-autolink-headings'
-import rehypeSlug from 'rehype-slug'
-import remarkGfm from 'remark-gfm'
+// import rehypeAutolinkHeadings from 'rehype-autolink-headings'
+// import rehypeHighlight from 'rehype-highlight'
+// import rehypePrettyCode from 'rehype-pretty-code'
+// import rehypeSlug from 'rehype-slug'
+// import remarkGfm from 'remark-gfm'
 
 const computedFields: ComputedFields = {
   path: {
@@ -16,7 +18,7 @@ const computedFields: ComputedFields = {
 
 export const Page = defineDocumentType(() => ({
   name: 'Page',
-  description: '', // TODO: Add a cool description
+  description: 'A content type representing a page.',
   contentType: 'mdx',
   computedFields,
   filePathPattern: 'pages/**/*.mdx',
@@ -35,7 +37,7 @@ export const Page = defineDocumentType(() => ({
 
 export const Post = defineDocumentType(() => ({
   name: 'Post',
-  description: '', // TODO: Add a cool description
+  description: 'A content type representing a blog post.',
   contentType: 'mdx',
   computedFields,
   filePathPattern: 'posts/**/*.mdx',
@@ -57,23 +59,23 @@ export const Post = defineDocumentType(() => ({
     published: {
       type: 'boolean',
       default: true,
-      description: '' // TODO: Add a cool description
+      description: 'Indicates whether the post is published or not'
     },
     image: {
       type: 'string',
       required: true,
-      description: '' // TODO: Add a cool description
+      description: 'The image associated with the post'
     },
     authors: {
       type: 'list',
       required: true,
-      description: '', // TODO: Add a cool description
+      description: 'The authors of the post',
       of: { type: 'string' }
     },
     tags: {
       type: 'list',
       required: true,
-      description: '',
+      description: 'Tags associated with the post',
       of: { type: 'string' }
     }
   }
@@ -81,34 +83,36 @@ export const Post = defineDocumentType(() => ({
 
 export const Project = defineDocumentType(() => ({
   name: 'Project',
-  description: '', // TODO: Add a cool description
+  description: 'A content type representing a project.',
   contentType: 'mdx',
   computedFields,
   filePathPattern: 'projects/**/*.mdx',
   fields: {
     title: {
       type: 'string',
-      description: 'The title of the post',
+      description: 'The title of the project',
       required: true
     },
     date: {
       type: 'date',
-      description: 'The date of the post',
+      description: 'The date of the project',
       required: true
     },
     published: {
       type: 'boolean',
-      description: 'The status of the project'
+      description: 'Indicates whether the project is published or not'
     },
     description: {
       type: 'string',
-      required: true
+      description: 'A description of the project'
     },
     url: {
-      type: 'string'
+      type: 'string',
+      description: 'The URL associated with the project'
     },
     repository: {
-      type: 'string'
+      type: 'string',
+      description: 'The repository URL of the project'
     }
   }
 }))
@@ -117,7 +121,7 @@ export default makeSource({
   documentTypes: [Page, Post, Project],
   contentDirPath: './src/contents',
   mdx: {
-    remarkPlugins: [remarkGfm],
-    rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings]
+    // remarkPlugins: [remarkGfm],
+    // rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings, rehypePrettyCode, rehypeHighlight()]
   }
 })

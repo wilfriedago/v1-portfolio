@@ -11,9 +11,6 @@
 # testing
 /coverage
 
-# storybook
-storybook-static
-
 # next.js
 /.next
 /out
@@ -48,7 +45,7 @@ yarn-error.log*
 local
 
 # vercel
-.vercel
+/.vercel
 
 # test results
 /tests/e2e-results
@@ -57,7 +54,7 @@ local
 /analyze
 
 # contentlayer
-.contentlayer
+/.contentlayer
 
 # secrets
-.secrets
+/.secrets

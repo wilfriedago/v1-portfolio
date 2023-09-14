@@ -1,0 +1,190 @@
+{
+  "Get Server Side Props": {
+    "body": [
+      "export const getServerSideProps = async (context: GetServerSidePropsContext) => {",
+      "  return {",
+      "    props: {}",
+      "  };",
+      "}"
+    ],
+    "prefix": "gssp"
+  },
+  "Get Static Paths": {
+    "body": [
+      "export const getStaticPaths: GetStaticPaths = async () => {",
+      "  return {",
+      "    paths: [",
+      "      { params: { $1 }}",
+      "    ],",
+      "    fallback: ",
+      "  };",
+      "}"
+    ],
+    "prefix": "gspa"
+  },
+  "Get Static Props": {
+    "body": [
+      "export const getStaticProps = async (context: GetStaticPropsContext) => {",
+      "  return {",
+      "    props: {}",
+      "  };",
+      "}"
+    ],
+    "prefix": "gsp"
+  },
+  "Import Next Image": {
+    "body": [
+      "import Image from 'next/image';"
+    ],
+    "prefix": "imimg"
+  },
+  "Import Next Link": {
+    "body": [
+      "import Link from 'next/link';"
+    ],
+    "prefix": "iml"
+  },
+  "Import useRouter": {
+    "body": [
+      "import { useRouter } from 'next/router';"
+    ],
+    "prefix": "imust"
+  },
+  "Infer Get Server Side Props": {
+    "body": "InferGetServerSidePropsType<typeof getServerSideProps>",
+    "prefix": "igssp"
+  },
+  "Infer Get Static Props": {
+    "body": "InferGetStaticPropsType<typeof getStaticProps>",
+    "prefix": "igsp"
+  },
+  "Log to the console": {
+    "body": [
+      "// eslint-disable-next-line no-console",
+      "console.log($0) // TODO: Remove this when you done !"
+    ],
+    "prefix": "clg"
+  },
+  //#endregion  //*======== Snippet Wrap ===========
+  "Logger": {
+    "body": [
+      "logger({ ${1:${CLIPBOARD}} }, '${TM_FILENAME} line ${TM_LINE_NUMBER}')"
+    ],
+    "prefix": "lg"
+  },
+  //#endregion  //*======== Commons ===========
+  //#region  //*=========== Next.js ===========
+  "Next API": {
+    "body": [
+      "import { NextApiRequest, NextApiResponse } from 'next';\n",
+      "export default async function handler(req: NextApiRequest, res: NextApiResponse) {",
+      "  if (req.method === 'GET') {",
+      "    res.status(200).json({ name: 'Bambang' });",
+      "  } else {",
+      "    res.status(405).json({ message: 'Method Not Allowed' });",
+      "  }",
+      "}"
+    ],
+    "prefix": "napi"
+  },
+  "React Functional Component": {
+    "body": [
+      "import * as React from 'react';\n",
+      "export default function ${1:${TM_FILENAME_BASE}}() {",
+      "  return (",
+      "    <div>",
+      "      $0",
+      "    </div>",
+      "  )",
+      "}"
+    ],
+    "prefix": "rc"
+  },
+  "React Functional Component with Props": {
+    "body": [
+      "import * as React from 'react';\n",
+      "import clsxm from '@/lib/clsxm';\n",
+      "type ${1:${TM_FILENAME_BASE}}Props= {\n",
+      "} & React.ComponentPropsWithoutRef<'div'>\n",
+      "export default function ${1:${TM_FILENAME_BASE}}({className, ...rest}: ${1:${TM_FILENAME_BASE}}Props) {",
+      "  return (",
+      "    <div className={clsxm(['', className])} {...rest}>",
+      "      $0",
+      "    </div>",
+      "  )",
+      "}"
+    ],
+    "prefix": "rcp"
+  },
+  "React.useEffect": {
+    "body": [
+      "useEffect(() => {",
+      "  $0",
+      "}, []);"
+    ],
+    "prefix": "uf"
+  },
+  "React.useReducer": {
+    "body": [
+      "const [state, dispatch] = useReducer(${0:someReducer}, {",
+      "  ",
+      "})"
+    ],
+    "prefix": "ur"
+  },
+  "React.useRef": {
+    "body": [
+      "const ${1:someRef} = useRef($0)"
+    ],
+    "prefix": "urf"
+  },
+  "React.useState": {
+    "body": [
+      "const [${1}, set${1/(^[a-zA-Z])(.*)/${1:/upcase}${2}/}] = useState<$3>(${2:initial${1/(^[a-zA-Z])(.*)/${1:/upcase}${2}/}})$0"
+    ],
+    "prefix": "us"
+  },
+  //#endregion  //*======== React ===========
+  //#region  //*=========== Commons ===========
+  "Region": {
+    "body": [
+      "//#region  //*=========== ${1} ===========",
+      "${TM_SELECTED_TEXT}$0",
+      "//#endregion  //*======== ${1} ==========="
+    ],
+    "prefix": "reg",
+    "scope": "javascript, typescript, javascriptreact, typescriptreact"
+  },
+  "Region CSS": {
+    "body": [
+      "/* #region  /**=========== ${1} =========== */",
+      "${TM_SELECTED_TEXT}$0",
+      "/* #endregion  /**======== ${1} =========== */"
+    ],
+    "prefix": "regc",
+    "scope": "css, scss"
+  },
+  //#endregion  //*======== Next.js ===========
+  //#region  //*=========== Snippet Wrap ===========
+  "Wrap with Fragment": {
+    "body": [
+      "<>",
+      "\t${TM_SELECTED_TEXT}",
+      "</>"
+    ],
+    "prefix": "ff"
+  },
+  "Wrap with cn": {
+    "body": [
+      "{cn([${TM_SELECTED_TEXT}$0, className])}"
+    ],
+    "prefix": "cn"
+  },
+  //#region  //*=========== React ===========
+  "import React": {
+    "body": [
+      "import React from 'react'"
+    ],
+    "prefix": "ir"
+  }
+}

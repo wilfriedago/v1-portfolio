@@ -100,7 +100,7 @@ const inter = Inter({
 export default function RootLayout({ children }: React.PropsWithChildren) {
   return (
     <html lang={AppConfig.locale} className={inter.variable} suppressHydrationWarning>
-      <body className="bg-yellow-50 leading-relaxed text-gray-900 antialiased selection:bg-teal-300 selection:text-teal-900 dark:bg-slate-900 dark:text-slate-300">
+      <body className="bg-yellow-50 leading-relaxed text-gray-900 antialiased selection:bg-teal-300 selection:text-teal-900 dark:bg-slate-900 dark:text-slate-400">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Particles />
           {children}

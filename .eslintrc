@@ -59,24 +59,42 @@
         "no-param-reassign": "off"
       }
     },
-    // Configuration for testing (Jest)
+    // Configuration for Mdx files
+    {
+      "files": [
+        "**/*.mdx"
+      ],
+      "extends": [
+        "plugin:mdx/recommended"
+      ],
+      // optional, if you want to lint code blocks at the same time
+      "settings": {
+        "mdx/code-blocks": true,
+        // optional, if you want to disable language mapper, set it to `false`
+        // if you want to override the default language mapper inside, you can provide your own
+        "mdx/language-mapper": {}
+      }
+    },
+    // Configuration for testing (Vitest)
     {
       "files": [
         "**/*.test.ts",
         "**/*.test.tsx"
       ],
       "plugins": [
-        "jest",
-        "jest-formatting",
-        "testing-library",
-        "jest-dom"
+        "vitest"
       ],
       "extends": [
-        "plugin:jest/recommended",
-        "plugin:jest-formatting/recommended",
-        "plugin:testing-library/react",
-        "plugin:jest-dom/recommended"
-      ]
+        "plugin:vitest/recommended"
+      ],
+      "rules": {
+        "vitest/max-nested-describe": [
+          "error",
+          {
+            "max": 3
+          }
+        ]
+      }
     },
     // Configuration for testing (Playwright)
     {
