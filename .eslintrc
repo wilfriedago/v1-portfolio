@@ -8,16 +8,6 @@
   "overrides": [
     // Configuration for TypeScript files
     {
-      "files": [
-        "**/*.ts",
-        "**/*.tsx"
-      ],
-      "plugins": [
-        "@typescript-eslint",
-        "unused-imports",
-        "tailwindcss",
-        "simple-import-sort"
-      ],
       "extends": [
         "airbnb",
         "airbnb-typescript",
@@ -25,47 +15,57 @@
         "plugin:prettier/recommended",
         "plugin:tailwindcss/recommended"
       ],
+      "files": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
       "parserOptions": {
         "project": "./tsconfig.json"
       },
+      "plugins": [
+        "@typescript-eslint",
+        "unused-imports",
+        "tailwindcss",
+        "simple-import-sort"
+      ],
       "rules": {
-        "import/extensions": "off", // Avoid missing file extension errors, TypeScript already provides a similar feature
-        "react/function-component-definition": "off", // Disable Airbnb's specific function type
-        "react/destructuring-assignment": "off", // Vscode doesn't support automatically destructuring, it's a pain to add a new variable
-        "react/require-default-props": "off", // Allow non-defined react props as undefined
-        "react/jsx-props-no-spreading": "off", // _app.tsx uses spread operator and also, react-hook-form
         "@next/next/no-img-element": "off", // We currently not using next/image because it isn't supported with SSG mode
         "@typescript-eslint/comma-dangle": "off", // Avoid conflict rule between Eslint and Prettier
         "@typescript-eslint/consistent-type-imports": "error", // Ensure `import type` is used when it's necessary
+        "@typescript-eslint/no-unused-vars": "off",
+        "import/extensions": "off", // Avoid missing file extension errors, TypeScript already provides a similar feature
+        "import/no-extraneous-dependencies": "off",
+        "import/prefer-default-export": "off", // Named export is easier to refactor automatically
+        "no-param-reassign": "off",
         "no-restricted-syntax": [
           "error",
           "ForInStatement",
           "LabeledStatement",
           "WithStatement"
         ], // Overrides Airbnb configuration and enable no-restricted-syntax
-        "import/prefer-default-export": "off", // Named export is easier to refactor automatically
-        "simple-import-sort/imports": "error", // Import configuration for `eslint-plugin-simple-import-sort`
+        "no-underscore-dangle": "off",
+        "react/destructuring-assignment": "off", // Vscode doesn't support automatically destructuring, it's a pain to add a new variable
+        "react/function-component-definition": "off", // Disable Airbnb's specific function type
+        "react/jsx-props-no-spreading": "off", // _app.tsx uses spread operator and also, react-hook-form
+        "react/require-default-props": "off", // Allow non-defined react props as undefined
         "simple-import-sort/exports": "error", // Export configuration for `eslint-plugin-simple-import-sort`
-        "@typescript-eslint/no-unused-vars": "off",
+        "simple-import-sort/imports": "error", // Import configuration for `eslint-plugin-simple-import-sort`
         "unused-imports/no-unused-imports": "error",
         "unused-imports/no-unused-vars": [
           "error",
           {
             "argsIgnorePattern": "^_"
           }
-        ],
-        "import/no-extraneous-dependencies": "off",
-        "no-underscore-dangle": "off",
-        "no-param-reassign": "off"
+        ]
       }
     },
     // Configuration for Mdx files
     {
-      "files": [
-        "**/*.mdx"
-      ],
       "extends": [
         "plugin:mdx/recommended"
+      ],
+      "files": [
+        "**/*.mdx"
       ],
       // optional, if you want to lint code blocks at the same time
       "settings": {
@@ -77,15 +77,15 @@
     },
     // Configuration for testing (Vitest)
     {
+      "extends": [
+        "plugin:vitest/recommended"
+      ],
       "files": [
         "**/*.test.ts",
         "**/*.test.tsx"
       ],
       "plugins": [
         "vitest"
-      ],
-      "extends": [
-        "plugin:vitest/recommended"
       ],
       "rules": {
         "vitest/max-nested-describe": [
@@ -98,12 +98,12 @@
     },
     // Configuration for testing (Playwright)
     {
+      "extends": [
+        "plugin:playwright/jest-playwright"
+      ],
       "files": [
         "**/*.specs.ts",
         "**/*.specs.tsx"
-      ],
-      "extends": [
-        "plugin:playwright/jest-playwright"
       ]
     }
   ]

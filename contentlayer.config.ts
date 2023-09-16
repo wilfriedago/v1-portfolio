@@ -1,9 +1,4 @@
 import { type ComputedFields, defineDocumentType, makeSource } from 'contentlayer/source-files'
-// import rehypeAutolinkHeadings from 'rehype-autolink-headings'
-// import rehypeHighlight from 'rehype-highlight'
-// import rehypePrettyCode from 'rehype-pretty-code'
-// import rehypeSlug from 'rehype-slug'
-// import remarkGfm from 'remark-gfm'
 
 const computedFields: ComputedFields = {
   path: {
@@ -119,9 +114,5 @@ export const Project = defineDocumentType(() => ({
 
 export default makeSource({
   documentTypes: [Page, Post, Project],
-  contentDirPath: './src/contents',
-  mdx: {
-    // remarkPlugins: [remarkGfm],
-    // rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings, rehypePrettyCode, rehypeHighlight()]
-  }
+  contentDirPath: './src/contents'
 })

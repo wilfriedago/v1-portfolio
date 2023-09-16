@@ -8,9 +8,8 @@ export default defineConfig({
   test: {
     name: 'v2-portfolio',
     environment: 'happy-dom',
-    watch: false,
     coverage: {
-      enabled: false,
+      enabled: true,
       clean: true,
       reportsDirectory: 'coverage'
     },
