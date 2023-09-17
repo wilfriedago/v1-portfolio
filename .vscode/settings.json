@@ -10,7 +10,7 @@
   "[mdx]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "cSpell.words": ["autodocs", "bufferutil", "contentlayer", "healthz", "rehype", "staticity"],
+  "cSpell.words": ["autodocs", "bufferutil", "contentlayer", "healthz", "Mobi", "rehype", "staticity"],
   "editor.codeActionsOnSave": ["source.addMissingImports", "source.fixAll.eslint"],
   "editor.defaultFormatter": "dbaeumer.vscode-eslint",
   "editor.detectIndentation": false,

@@ -37,9 +37,10 @@
     "next-sitemap": "^4.2.3",
     "next-themes": "^0.2.1",
     "react": "^18.2.0",
+    "react-active-menu": "^0.0.14",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.46.1",
-    "sass": "^1.66.1",
+    "sass": "^1.67.0",
     "tailwind-merge": "^1.14.0",
     "zod": "^3.22.2"
   },
@@ -48,12 +49,12 @@
     "@commitlint/config-conventional": "^17.7.0",
     "@commitlint/cz-commitlint": "^17.7.1",
     "@next/bundle-analyzer": "^13.4.19",
-    "@playwright/test": "^1.37.1",
+    "@playwright/test": "^1.38.0",
     "@tailwindcss/forms": "^0.5.6",
     "@tailwindcss/typography": "^0.5.10",
     "@testing-library/react": "^14.0.0",
     "@total-typescript/ts-reset": "^0.5.1",
-    "@types/node": "^20.6.0",
+    "@types/node": "^20.6.2",
     "@types/react": "^18.2.21",
     "@typescript-eslint/eslint-plugin": "^6.7.0",
     "@typescript-eslint/parser": "^6.7.0",
@@ -85,7 +86,7 @@
     "eslint-plugin-unused-imports": "^3.0.0",
     "eslint-plugin-vitest": "^0.3.1",
     "feed": "^4.2.2",
-    "happy-dom": "^11.0.6",
+    "happy-dom": "^12.0.1",
     "husky": "^8.0.3",
     "lint-staged": "^14.0.1",
     "local-ssl-proxy": "^2.0.5",
@@ -100,5 +101,12 @@
     "tsx": "^3.12.10",
     "typescript": "^5.2.2",
     "vitest": "^0.34.4"
-  }
+  },
+  "browserslist": [
+    "chrome 64",
+    "edge 79",
+    "firefox 67",
+    "opera 51",
+    "safari 12"
+  ]
 }
