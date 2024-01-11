@@ -1,16 +1,17 @@
-'use client'
+'use client';
 
-import { ThemeProvider } from 'next-themes'
-
-import { Cursor, Particles } from '@/components'
-import { ActiveSectionProvider } from '@/contexts'
+import { Cursor, Particles } from '@/components';
+import { useIsMobile } from '@/hooks';
+import { ActiveSectionProvider, ThemeProvider } from '@/providers';
 
 export default function RootTemplate({ children }: React.PropsWithChildren) {
+  const isMobile = useIsMobile();
+
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" storageKey="theme" enableSystem>
+    <ThemeProvider>
       <ActiveSectionProvider>{children}</ActiveSectionProvider>
-      <Cursor />
-      <Particles />
+      {!isMobile && <Cursor />}
+      {!isMobile && <Particles />}
     </ThemeProvider>
-  )
+  );
 }

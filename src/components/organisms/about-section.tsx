@@ -1,22 +1,22 @@
-'use client'
+'use client';
 
-import { allPages } from 'contentlayer/generated'
-import { useInView } from 'framer-motion'
-import { useEffect, useRef } from 'react'
+import { allPages } from 'contentlayer/generated';
+import { useInView } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
-import { Mdx } from '@/components'
-import { useActiveSection } from '@/contexts'
+import { Mdx } from '@/components';
+import { useActiveSection } from '@/providers';
 
 export const AboutSection: React.FC = () => {
-  const ref = useRef(null)
-  const isInView = useInView(ref)
-  const { setActiveSection } = useActiveSection()
+  const ref = useRef(null);
+  const isInView = useInView(ref);
+  const { setActiveSection } = useActiveSection();
 
   useEffect(() => {
-    if (isInView) setActiveSection(`#about`)
-  }, [isInView, setActiveSection])
+    if (isInView) setActiveSection(`#about`);
+  }, [isInView, setActiveSection]);
 
-  const aboutContent = allPages.find(page => page.slug === 'about')
+  const aboutContent = allPages.find(page => page.slug === 'about');
 
   return (
     <section ref={ref} id="about" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
@@ -25,5 +25,5 @@ export const AboutSection: React.FC = () => {
       </div>
       <Mdx code={aboutContent?.body.code} />
     </section>
-  )
-}
+  );
+};

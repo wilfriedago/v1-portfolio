@@ -1,4 +1,10 @@
-import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from '@/components/icons'
+import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from '@/components/icons';
+
+export const Pages = {
+  HOME: '/',
+  PROJECTS: '/projects',
+  BLOG: '/blog'
+} as const;
 
 export const AppConstants = {
   author: {
@@ -65,4 +71,4 @@ export const AppConstants = {
       links: [{ title: 'pratt.edu', url: 'https://www.pratt.edu/' }]
     }
   ]
-}
+};

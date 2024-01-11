@@ -1,5 +1,5 @@
-const million = require('million/compiler')
-const { withContentlayer } = require('next-contentlayer')
+const million = require('million/compiler');
+const { withContentlayer } = require('next-contentlayer');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -9,11 +9,11 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true
-}
+};
 
 const millionConfig = {
   mute: true,
   auto: { rsc: true }
-}
+};
 
-module.exports = million.next(withContentlayer(nextConfig), millionConfig)
+module.exports = million.next(withContentlayer(nextConfig), millionConfig);

@@ -1,15 +1,15 @@
-import type { Metadata } from 'next'
+import type { Metadata } from 'next';
 
-import { buildOgImageUrl, config } from './og'
+import { buildOgImageUrl, config } from './og';
 
 export const generateMetadata = (data: {
-  title: string
-  description: string
-  keywords?: string | Array<string> | null
-  exactUrl?: string
-  image?: string
+  title: string;
+  description: string;
+  keywords?: string | Array<string> | null;
+  exactUrl?: string;
+  image?: string;
 }): Metadata => {
-  const { title, description, keywords, exactUrl, image = buildOgImageUrl() } = data
+  const { title, description, keywords, exactUrl, image = buildOgImageUrl() } = data;
 
   const images = [
     {
@@ -19,7 +19,7 @@ export const generateMetadata = (data: {
       width: config.size.width,
       height: config.size.height
     }
-  ]
+  ];
 
   return {
     title,
@@ -40,19 +40,19 @@ export const generateMetadata = (data: {
       description,
       images,
       card: 'summary_large_image',
-      creator: '@jahirfiquitiva',
-      site: '@jahirfiquitiva'
+      creator: '@wilfriedago_',
+      site: '@wilfriedago_'
     },
     verification: {
       google: 'lJwL3cKpjX_Eqp6yEY4hsydJazQl85xv29ZUmEg4oEE'
     },
     metadataBase: new URL('https://jahir.dev')
-  }
-}
+  };
+};
 
 export const colorMetaTags = [
   'theme-color',
   'msapplication-TileColor',
   'msapplication-navbutton-color',
   'apple-mobile-web-app-status-bar-style'
-]
+];

@@ -1,15 +1,15 @@
-import { type ComputedFields, defineDocumentType, makeSource } from 'contentlayer/source-files'
+import { type ComputedFields, defineDocumentType, makeSource } from 'contentlayer/source-files';
 
 const computedFields: ComputedFields = {
   path: {
     type: 'string',
-    resolve: doc => `/${doc._raw.flattenedPath}`
+    resolve: (doc) => `/${doc._raw.flattenedPath}`
   },
   slug: {
     type: 'string',
-    resolve: doc => doc._raw.flattenedPath.split('/').slice(1).join('/')
+    resolve: (doc) => doc._raw.flattenedPath.split('/').slice(1).join('/')
   }
-}
+};
 
 export const Page = defineDocumentType(() => ({
   name: 'Page',
@@ -28,7 +28,7 @@ export const Page = defineDocumentType(() => ({
       description: 'The description of the page'
     }
   }
-}))
+}));
 
 export const Post = defineDocumentType(() => ({
   name: 'Post',
@@ -78,7 +78,7 @@ export const Post = defineDocumentType(() => ({
       of: { type: 'string' }
     }
   }
-}))
+}));
 
 export const Project = defineDocumentType(() => ({
   name: 'Project',
@@ -101,9 +101,9 @@ export const Project = defineDocumentType(() => ({
       type: 'boolean',
       description: 'Indicates whether the project is published or not'
     },
-    description: {
+    summary: {
       type: 'string',
-      description: 'A description of the project'
+      description: 'A short summary of the project'
     },
     url: {
       type: 'string',
@@ -112,11 +112,16 @@ export const Project = defineDocumentType(() => ({
     repository: {
       type: 'string',
       description: 'The repository URL of the project'
+    },
+    technologies: {
+      type: 'list',
+      description: 'The technologies used in the project',
+      of: { type: 'string' }
     }
   }
-}))
+}));
 
 export default makeSource({
   documentTypes: [Page, Post, Project],
-  contentDirPath: './src/contents'
-})
+  contentDirPath: './contents'
+});

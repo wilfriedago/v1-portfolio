@@ -3,6 +3,6 @@
   "endOfLine": "auto",
   "semi": true,
   "trailingComma": "none",
-  "arrowParens": "avoid",
+  "arrowParens": "always",
   "printWidth": 120
 }

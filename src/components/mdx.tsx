@@ -1,8 +1,8 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import { useMDXComponent } from 'next-contentlayer/hooks'
+import Image from 'next/image';
+import Link from 'next/link';
+import { useMDXComponent } from 'next-contentlayer/hooks';
 
-import { cn } from '@/utils/helpers'
+import { cn } from '@/utils/helpers';
 
 const components = {
   h1: ({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
@@ -44,14 +44,17 @@ const components = {
   a: ({ className, children, ...props }: React.ComponentProps<typeof Link>) => (
     <Link
       {...props}
-      rel="noreferrer"
-      className={cn('font-medium text-slate-200 hover:text-teal-300 focus-visible:text-teal-300', className)}
+      rel="noopener noreferrer"
+      className={cn(
+        'font-medium text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 decoration-1 underline-offset-2 underline',
+        className
+      )}
     >
       {children}
     </Link>
   ),
   p: ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p className={cn('leading-7 [&:not(:first-child)]:mt-6', className)} {...props} />
+    <p className={cn('leading-7 mt-6 first-of-type:mt-0', className)} {...props} />
   ),
   ul: ({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) => (
     <ul className={cn('my-6 ml-6 list-disc', className)} {...props} />
@@ -110,10 +113,10 @@ const components = {
     />
   ),
   hr: ({ ...props }) => <hr className="my-4 border-zinc-200 md:my-8" {...props} />
-}
+};
 
 export function Mdx({ code = '' }: { code?: string }) {
-  const Component = useMDXComponent(code)
+  const Component = useMDXComponent(code);
   // @ts-ignore
-  return <Component components={components} />
+  return <Component components={components} />;
 }

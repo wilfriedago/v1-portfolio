@@ -1,12 +1,13 @@
-import '@/styles/tailwind.css'
+import '@/styles/tailwind.scss';
 
-import type { Metadata } from 'next'
+import { type Metadata } from 'next';
 
-import { AppConfig } from '@/shared/config'
-import { AppConstants } from '@/shared/constants'
-import { inter } from '@/styles/fonts'
+import { AppConfig } from '@/shared/config';
+import { AppConstants } from '@/shared/constants';
+import { inter } from '@/styles/fonts';
+import { cn } from '@/utils/helpers';
 
-const { author } = AppConstants
+const { author } = AppConstants;
 
 export const metadata = {
   description: author.description,
@@ -73,8 +74,8 @@ export const metadata = {
     index: true
   },
   title: {
-    absolute: `${author.name} | ${author.title}`,
-    template: `%s | ${author.title}`
+    default: author.name,
+    template: `%s | ${author.name}`
   },
   twitter: {
     title: author.name,
@@ -83,14 +84,16 @@ export const metadata = {
     card: 'summary_large_image',
     creatorId: 'wilfriedago_'
   }
-} satisfies Metadata
+} satisfies Metadata;
 
 export default function RootLayout({ children }: React.PropsWithChildren) {
   return (
-    <html lang={AppConfig.locale} className={inter.variable}>
-      <body className="bg-yellow-50 font-sans text-base font-normal leading-normal text-gray-900 antialiased dark:bg-slate-900 dark:text-slate-400">
-        {children}
+    <html lang={AppConfig.locale} className={cn(inter.variable, 'scroll-smooth')} suppressHydrationWarning>
+      <body className="bg-slate-900 font-sans text-base font-normal leading-relaxed text-gray-900 antialiased selection:bg-teal-300 selection:text-teal-900 dark:bg-slate-900 dark:text-slate-400">
+        <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
+          {children}
+        </div>
       </body>
     </html>
-  )
+  );
 }

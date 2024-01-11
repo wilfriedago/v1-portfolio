@@ -1,12 +1,12 @@
-'use client'
+'use client';
 
-import { useEffect } from 'react'
+import { useEffect } from 'react';
 
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     // eslint-disable-next-line no-console
-    console.log(error) // TODO: Remove this when you done !
-  }, [error])
+    console.log(error); // TODO: Remove this when you done !
+  }, [error]);
 
   return (
     <div>
@@ -15,5 +15,5 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         Try again
       </button>
     </div>
-  )
+  );
 }
