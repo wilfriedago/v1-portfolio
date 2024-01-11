@@ -99,7 +99,7 @@ jobs:
         run: pnpm lint
 
       - name: 🔬 Type checking
-        run: pnpm check-types
+        run: pnpm typecheck
 
   test:
     strategy:
