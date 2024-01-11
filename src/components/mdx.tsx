@@ -46,7 +46,7 @@ const components = {
       {...props}
       rel="noopener noreferrer"
       className={cn(
-        'font-medium text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 decoration-1 underline-offset-2 underline',
+        'font-medium text-slate-200 hocus:text-teal-300 focus-visible:text-teal-300 decoration-1 underline-offset-2 underline',
         className
       )}
     >

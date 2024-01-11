@@ -21,7 +21,7 @@ export const Socials: React.FC<{ links: SocialLink[] }> = ({ links }) => {
       {links.map(({ href, Icon, label }) => (
         <li key={label} className="mr-5 text-xs">
           <Link
-            className="block text-slate-700 transition-colors duration-300 ease-in-out hover:text-slate-900 dark:text-slate-400 hover:dark:text-slate-200"
+            className="hocus:text-slate-900 hocus:dark:text-slate-200 block text-slate-700 transition-colors duration-300 ease-in-out dark:text-slate-400"
             href={href}
             target="_blank"
             rel="noreferrer"
@@ -52,13 +52,13 @@ export const Nav: React.FC<{ links: NavLink[] }> = ({ links }) => {
             <Link href={href} aria-label={label} className="group flex items-center py-3">
               <span
                 className={cn(
-                  'mr-4 h-[1px] w-8 bg-slate-500 transition-all group-hover:w-16 group-hover:bg-slate-900 group-focus-visible:w-16 group-hover:h-0.5 group-focus-visible:bg-slate-200 group-hover:dark:bg-slate-200',
+                  'mr-4 h-[1px] w-8 bg-slate-500 transition-all group-hocus:w-16 group-hocus:bg-slate-900 group-focus-visible:w-16 group-hocus:h-0.5 group-focus-visible:bg-slate-200 group-hocus:dark:bg-slate-200',
                   activeSection === href && 'w-16 bg-slate-900 dark:bg-slate-200 h-0.5'
                 )}
               />
               <span
                 className={cn(
-                  'text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-900 group-focus-visible:text-slate-200 group-hover:dark:text-slate-200',
+                  'text-xs font-bold uppercase tracking-widest text-slate-500 group-hocus:text-slate-900 group-focus-visible:text-slate-200 group-hocus:dark:text-slate-200',
                   activeSection === href && 'text-slate-900 dark:text-slate-200'
                 )}
               >

@@ -9,7 +9,7 @@ export default function ProjectsPageContent() {
   return (
     <div className="lg:py-24">
       <Link className="group mb-2 inline-flex items-center font-semibold leading-tight text-teal-300" href={Pages.HOME}>
-        <BackArrowIcon className="mr-1 h-4 w-4 rotate-180 transition-transform group-hover:-translate-x-2" />
+        <BackArrowIcon className="group-hocus:-translate-x-2 mr-1 h-4 w-4 rotate-180 transition-transform" />
         Go back
       </Link>
       <h1 className="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">All Projects</h1>
@@ -33,7 +33,7 @@ export default function ProjectsPageContent() {
               <div>
                 <div className="block sm:hidden">
                   <a
-                    className="group/link inline-flex items-baseline text-base font-medium leading-tight text-slate-200  hover:text-teal-300 focus-visible:text-teal-300 sm:hidden"
+                    className="group/link hocus:text-teal-300 inline-flex items-baseline text-base font-medium leading-tight  text-slate-200 focus-visible:text-teal-300 sm:hidden"
                     href="https://www.emersoncollective.com/"
                     target="_blank"
                     rel="noreferrer noopener"
@@ -94,7 +94,7 @@ export default function ProjectsPageContent() {
               <ul className="translate-y-1">
                 <li className="mb-1 flex items-center">
                   <a
-                    className="group/link inline-flex items-baseline text-sm font-medium leading-tight text-slate-400  hover:text-teal-300 focus-visible:text-teal-300"
+                    className="group/link hocus:text-teal-300 inline-flex items-baseline text-sm font-medium leading-tight  text-slate-400 focus-visible:text-teal-300"
                     href="https://www.emersoncollective.com/"
                     target="_blank"
                     rel="noreferrer noopener"
