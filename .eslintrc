@@ -74,37 +74,6 @@
         // if you want to override the default language mapper inside, you can provide your own
         "mdx/language-mapper": {}
       }
-    },
-    // Configuration for testing (Vitest)
-    {
-      "extends": [
-        "plugin:vitest/recommended"
-      ],
-      "files": [
-        "**/*.test.ts",
-        "**/*.test.tsx"
-      ],
-      "plugins": [
-        "vitest"
-      ],
-      "rules": {
-        "vitest/max-nested-describe": [
-          "error",
-          {
-            "max": 3
-          }
-        ]
-      }
-    },
-    // Configuration for testing (Playwright)
-    {
-      "extends": [
-        "plugin:playwright/jest-playwright"
-      ],
-      "files": [
-        "**/*.specs.ts",
-        "**/*.specs.tsx"
-      ]
     }
   ]
 }

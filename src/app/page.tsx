@@ -1,21 +1,21 @@
-'use client'
+import { type Metadata } from 'next';
 
-import { allPages } from 'contentlayer/generated'
+import { AboutSection, ContactSection, Footer, Header, ProjectsSection } from '@/components/organisms';
 
-import { Footer, Header, Mdx } from '@/components'
+export const metadata = {
+  title: 'Wilfried AGO'
+} satisfies Metadata;
 
 export default function HomePage() {
-  const about = allPages.find(page => page.slug === 'about')
-
   return (
-    <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-0">
-      <div className="lg:flex lg:justify-between lg:gap-4">
-        <Header />
-        <main id="content" className="pt-24 lg:w-1/2 lg:py-24">
-          <Mdx code={about?.body.code} />
-          <Footer />
-        </main>
-      </div>
+    <div className="lg:flex lg:justify-between lg:gap-4">
+      <Header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24" />
+      <main className="pt-24 lg:w-1/2 lg:py-24">
+        <AboutSection />
+        <ProjectsSection />
+        <ContactSection />
+        <Footer />
+      </main>
     </div>
-  )
+  );
 }
