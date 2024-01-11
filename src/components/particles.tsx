@@ -188,7 +188,7 @@ export const Particles: React.FC<ParticlesProps> = ({ quantity = 300, refresh = 
   }, [initCanvas, refresh]);
 
   return (
-    <div className="animate-fade-in fixed inset-0 -z-10 h-full" aria-hidden="true" ref={canvasContainerRef}>
+    <div className="fixed inset-0 -z-10 h-full animate-in fade-in zoom-in" aria-hidden="true" ref={canvasContainerRef}>
       <canvas ref={canvasRef} />
     </div>
   );

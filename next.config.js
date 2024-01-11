@@ -1,3 +1,4 @@
+/* eslint-disable import/no-extraneous-dependencies */
 const million = require('million/compiler');
 const { withContentlayer } = require('next-contentlayer');
 
