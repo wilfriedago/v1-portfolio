@@ -3,30 +3,29 @@ import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from '@/componen
 export const AppConstants = {
   author: {
     name: 'Wilfried AGO',
-    link: 'wilfriedago.me',
+    link: 'https://wilfriedago.dev',
     email: 'wilfriedago@pm.me',
-    title: 'Freelance Full-Stack Web Developer',
+    title: 'Full Stack Software Engineer',
     description: 'I builds accessible, inclusive products and digital experiences for the web.',
-    socials: {},
     socialLinks: [
       {
         label: 'GitHub',
-        icon: GithubIcon,
+        Icon: GithubIcon,
         href: 'https://github.com/wilfriedago'
       },
       {
         label: 'Instagram',
-        icon: InstagramIcon,
+        Icon: InstagramIcon,
         href: 'https://instagram.com/wilfriedago_'
       },
       {
         label: 'LinkedIn',
-        icon: LinkedinIcon,
+        Icon: LinkedinIcon,
         href: 'https://www.linkedin.com/in/wilfriedago'
       },
       {
         label: 'Twitter',
-        icon: TwitterIcon,
+        Icon: TwitterIcon,
         href: 'https://twitter.com/wilfriedago_'
       }
     ]
@@ -38,11 +37,11 @@ export const AppConstants = {
         label: 'About me',
         href: '#about'
       },
-      {
-        heading: 'Experiences',
-        label: 'Work experiences',
-        href: '#experiences'
-      },
+      // {
+      //   heading: 'Experiences',
+      //   label: 'Work experiences',
+      //   href: '#experiences'
+      // },
       {
         href: '#projects',
         heading: 'Projects',

@@ -1,20 +1,20 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
   "name": "Wilfried AGO",
-  "short_name": "Wilfried AGO",
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "background_color": "#0f172a",
+  "display": "standalone",
   "icons": [
     {
-      "src": "/favicon/android-chrome-192x192.png",
       "sizes": "192x192",
+      "src": "/favicon/android-chrome-192x192.png",
       "type": "image/png"
     },
     {
-      "src": "/favicon/android-chrome-512x512.png",
       "sizes": "512x512",
+      "src": "/favicon/android-chrome-512x512.png",
       "type": "image/png"
     }
   ],
-  "theme_color": "#0f172a",
-  "background_color": "#0f172a",
-  "display": "standalone"
+  "short_name": "Wilfried AGO",
+  "theme_color": "#0f172a"
 }

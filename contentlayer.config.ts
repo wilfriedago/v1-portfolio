@@ -40,6 +40,7 @@ export const Post = defineDocumentType(() => ({
     title: {
       type: 'string',
       description: 'The title of the post',
+      default: 'Untitled',
       required: true
     },
     description: {
@@ -49,15 +50,18 @@ export const Post = defineDocumentType(() => ({
     date: {
       type: 'date',
       description: 'The date of the post',
+      default: new Date().toISOString(),
       required: true
     },
     published: {
       type: 'boolean',
-      default: true,
+      required: true,
+      default: false,
       description: 'Indicates whether the post is published or not'
     },
     image: {
       type: 'string',
+      default: '/placeholder.png',
       required: true,
       description: 'The image associated with the post'
     },

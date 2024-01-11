@@ -1,73 +1,25 @@
-import '@/styles/tailwind.scss'
+import '@/styles/tailwind.css'
 
-import { type Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import type { Metadata } from 'next'
 
-import { Particles } from '@/components'
-import { ThemeProvider } from '@/contexts'
-import { AppConfig } from '@/shared/configs'
+import { AppConfig } from '@/shared/config'
+import { AppConstants } from '@/shared/constants'
+import { inter } from '@/styles/fonts'
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Wilfried AGO',
-    template: '%s | wilfriedago.me'
-  },
-  metadataBase: new URL('http://localhost:3000'),
+const { author } = AppConstants
+
+export const metadata = {
+  description: author.description,
+  abstract: author.description,
   applicationName: 'Wilfried AGO Web portfolio',
-  colorScheme: 'dark light',
-  keywords: ['portfolio', 'web developer', 'blog'],
   authors: [
     {
-      name: ''
+      name: author.name,
+      url: author.link
     }
   ],
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' }
-  ],
-  description:
-    'Wilfried AGO is a software engineer who builds accessible, inclusive products and digital experiences for the web.',
-  twitter: {
-    title: 'Wilfried AGO',
-    card: 'summary_large_image',
-    creator: 'Wilfried AGO',
-    creatorId: 'wilfriedago_',
-    description:
-      'Wilfried AGO is a software engineer who builds accessible, inclusive products and digital experiences for the web.'
-  },
-  openGraph: {
-    title: 'Wilfried AGO',
-    description:
-      'Wilfried AGO is a software engineer who builds accessible, inclusive products and digital experiences for the web.',
-    url: 'https://wilfriedago.me',
-    siteName: 'wilfriedago.me',
-    images: [
-      {
-        url: 'https://wilfriedago.me/og.png',
-        width: 1920,
-        height: 1080
-      }
-    ],
-    locale: 'en_US',
-    alternateLocale: 'fr_FR',
-    type: 'website'
-  },
-  viewport: {
-    viewportFit: 'auto'
-  },
-  manifest: new URL('http://localhost:3000/site.webmanifest'),
-  creator: 'Wilfried AGO',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-snippet': -1,
-      'max-video-preview': -1,
-      'max-image-preview': 'large'
-    }
-  },
+  creator: author.name,
+  generator: 'Next.js',
   icons: [
     {
       rel: 'apple-touch-icon',
@@ -75,36 +27,69 @@ export const metadata: Metadata = {
     },
     {
       rel: 'icon',
-      type: 'image/png',
       sizes: '32x32',
+      type: 'image/png',
       url: '/favicon-32x32.png'
     },
     {
       rel: 'icon',
-      type: 'image/png',
       sizes: '16x16',
+      type: 'image/png',
       url: '/favicon-16x16.png'
     },
     {
       rel: 'icon',
       url: '/favicon.ico'
     }
-  ]
-}
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter'
-})
+  ],
+  keywords: ['portfolio', 'web developer', 'blog'],
+  manifest: '/site.webmanifest',
+  metadataBase: new URL('https://localhost:3000'),
+  openGraph: {
+    description: author.description,
+    images: [
+      {
+        height: 1080,
+        url: '/og.png',
+        width: 1920
+      }
+    ],
+    locale: 'en_US',
+    siteName: 'wilfriedago.me',
+    title: 'Wilfried AGO',
+    type: 'website',
+    url: 'https://wilfriedago.me'
+  },
+  publisher: author.name,
+  robots: {
+    follow: true,
+    googleBot: {
+      follow: true,
+      index: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1
+    },
+    index: true
+  },
+  title: {
+    absolute: `${author.name} | ${author.title}`,
+    template: `%s | ${author.title}`
+  },
+  twitter: {
+    title: author.name,
+    creator: author.name,
+    description: author.description,
+    card: 'summary_large_image',
+    creatorId: 'wilfriedago_'
+  }
+} satisfies Metadata
 
 export default function RootLayout({ children }: React.PropsWithChildren) {
   return (
-    <html lang={AppConfig.locale} className={inter.variable} suppressHydrationWarning>
-      <body className="bg-yellow-50 leading-relaxed text-gray-900 antialiased selection:bg-teal-300 selection:text-teal-900 dark:bg-slate-900 dark:text-slate-400">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <Particles />
-          {children}
-        </ThemeProvider>
+    <html lang={AppConfig.locale} className={inter.variable}>
+      <body className="bg-yellow-50 font-sans text-base font-normal leading-normal text-gray-900 antialiased dark:bg-slate-900 dark:text-slate-400">
+        {children}
       </body>
     </html>
   )

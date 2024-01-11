@@ -1,1 +1,1 @@
-export * from './ThemeProvider'
+export * from './active-section'
