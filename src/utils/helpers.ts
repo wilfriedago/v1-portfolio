@@ -47,7 +47,7 @@ export function wordCounter(content: string): number {
 }
 
 export function wait(ms: number) {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
 }

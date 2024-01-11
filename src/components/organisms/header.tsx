@@ -74,7 +74,7 @@ export const Nav: React.FC<{ links: NavLink[] }> = ({ links }) => {
 
 type HeaderProps = React.ComponentPropsWithRef<'header'>;
 
-export const Header: React.FC<HeaderProps> = props => {
+export const Header: React.FC<HeaderProps> = (props) => {
   return (
     <header {...props}>
       <div>

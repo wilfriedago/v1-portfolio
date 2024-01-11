@@ -16,7 +16,7 @@ export const AboutSection: React.FC = () => {
     if (isInView) setActiveSection(`#about`);
   }, [isInView, setActiveSection]);
 
-  const aboutContent = allPages.find(page => page.slug === 'about');
+  const aboutContent = allPages.find((page) => page.slug === 'about');
 
   return (
     <section ref={ref} id="about" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
