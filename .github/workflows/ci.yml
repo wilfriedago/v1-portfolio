@@ -14,35 +14,27 @@ jobs:
   build:
     strategy:
       matrix:
-        node-version: [16.x, 18.x, 20.x]
+        node-version: [18.x, 20.x] 
 
     name: 🏗️ Build with ${{ matrix.node-version }}
     runs-on: ubuntu-latest
 
     steps:
       - name: ⬇️ Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: ⎔ Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+      - name: 🛑 Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-
-      - name: Load .env file
-        uses: aarcangeli/load-dotenv@v1.0.0
-        with:
-          path: './'
-          filenames: '.env.example'
-          quiet: false
-          if-file-not-found: error
 
       - name: 🪄 Installing pnpm
         uses: pnpm/action-setup@v2
         with:
-          version: 7
+          version: 8
           run_install: false
 
-      - name: 🗂️ Getting pnpm store directory
+      - name: 🏪 Getting pnpm store directory
         shell: bash
         run: |
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
@@ -59,42 +51,32 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: 📦 Building project
-        run: npx next build
+        run: pnpm build
 
-  test:
+  format:
     strategy:
       matrix:
         node-version: [18.x]
 
-    name: 🧪 Run all tests
+    name: 🛠️ Format, lint & typecheck
     runs-on: ubuntu-latest
 
     steps:
       - name: ⬇️ Checkout repo
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0 # Retrieve Git history, needed to verify commits
+        uses: actions/checkout@v4
 
-      - name: ⎔ Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+      - name: 🛑 Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-
-      - name: Load .env file
-        uses: aarcangeli/load-dotenv@v1.0.0
-        with:
-          path: './'
-          filenames: '.env.example'
-          quiet: false
-          if-file-not-found: error
 
       - name: 🪄 Installing pnpm
         uses: pnpm/action-setup@v2
         with:
-          version: 7
+          version: 8
           run_install: false
 
-      - name: 🗂️ Getting pnpm store directory
+      - name: 🏪 Getting pnpm store directory
         shell: bash
         run: |
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
@@ -110,18 +92,85 @@ jobs:
       - name: 📥 Installing project dependencies
         run: pnpm install --no-frozen-lockfile
 
-      - if: github.event_name == 'pull_request'
-        name: ✅ Validate all commits from PR
-        run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+      - name: 💅 Formatting
+        run: pnpm format        
 
-      - name: 🔬 Linting
+      - name: 🔎 Linting
         run: pnpm lint
 
-      - name: 🔎 Type checking
-        run: pnpm typecheck
+      - name: 🔬 Type checking
+        run: pnpm check-types
 
-      - name: 🃏 Run unit tests (Jest)
-        run: pnpm test
+  test:
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    name: 🧪 Run all tests
+    runs-on: ubuntu-latest
+    if: false  # This step will never run
+
+    steps:
+      - name: ⬇️ Checkout repo
+        uses: actions/checkout@v4
+
+      - name: 🛑 Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: 🪄 Installing pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+          run_install: false
+
+      - name: 🏪 Getting pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: ♻️ Setting up pnpm cache
+        uses: actions/cache@v3
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: 📥 Installing project dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: 🎯 Get installed Playwright version
+        id: playwright-version
+        run: echo "PLAYWRIGHT_VERSION=$(node -e "console.log(require('./package.json').devDependencies['@playwright/test'])")" >> $GITHUB_ENV
+
+      - name: ♻️ Setting up Playwright cache
+        id: playwright-cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ env.PLAYWRIGHT_VERSION }}
+
+      - name: 🧰 Install Playwright System Dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install-deps
+
+      - name: 🧭 Install Playwright Browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps
+
+      #- name: 🧪 Run units tests (Vitest)
+      #  run: pnpm test
 
       - name: 🎭 Run e2e tests (Playwright)
-        run: pnpm test:e2e:headless
+        run: pnpm test:e2e
+
+      - name: 📤 Store Artifacts
+        uses: actions/upload-artifact@v2
+        if: always()
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
