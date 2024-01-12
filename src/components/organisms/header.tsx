@@ -21,7 +21,7 @@ export const Socials: React.FC<{ links: SocialLink[] }> = ({ links }) => {
       {links.map(({ href, Icon, label }) => (
         <li key={label} className="mr-5 text-xs">
           <Link
-            className="hocus:text-slate-900 hocus:dark:text-slate-200 block text-slate-700 transition-colors duration-300 ease-in-out dark:text-slate-400"
+            className="block text-slate-700 transition-colors duration-300 ease-in-out hocus:text-slate-900 dark:text-slate-400 hocus:dark:text-slate-200"
             href={href}
             target="_blank"
             rel="noreferrer"
